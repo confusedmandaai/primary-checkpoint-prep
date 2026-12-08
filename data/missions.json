@@ -236,17 +236,17 @@
       "explanation": "Each term is 6 less than the one before: 50 − 6 = 44, 44 − 6 = 38, 38 − 6 = 32."
     },
     {
-      "id": "mis-mmn-2a", "subject": "maths", "topic": "m-place", "pool": "mission", "skill": "application", "difficulty": 2, "command": "write", "type": "text",
+      "id": "mis-mmn-2a", "subject": "maths", "topic": "m-place", "pool": "mission", "skill": "application", "difficulty": 2, "command": "write", "type": "numeric",
       "prompt": "The first card says: “The code is four hundred thousand and sixty-two.” Write the code in digits.",
-      "answer": ["400 062", "400062", "400,062"],
+      "answer": 400062, "display": "400 062",
       "mistakes": { "40062": "Four hundred thousand has six digits: 400 000", "400620": "Sixty-two is 6 tens and 2 ones, so it goes in the last two places" },
       "hint": "Four hundred thousand is 400 000. Then add sixty-two.",
       "explanation": "400 000 + 62 = 400 062. There are zeros in the ten thousands, thousands and hundreds places."
     },
     {
-      "id": "mis-mmn-2b", "subject": "maths", "topic": "m-place", "pool": "mission", "skill": "application", "difficulty": 1, "command": "round", "type": "text",
+      "id": "mis-mmn-2b", "subject": "maths", "topic": "m-place", "pool": "mission", "skill": "application", "difficulty": 1, "command": "round", "type": "numeric",
       "prompt": "The second card says: “Round 38 652 to the nearest thousand.” What number does that give?",
-      "answer": ["39 000", "39000", "39,000"],
+      "answer": 39000, "display": "39 000",
       "mistakes": { "38000": "Look at the hundreds digit: 6 is 5 or more, so round up", "38700": "That is rounding to the nearest hundred, not thousand" },
       "hint": "Look at the hundreds digit to decide whether to round up or down.",
       "explanation": "38 652 is between 38 000 and 39 000. The hundreds digit is 6, which is 5 or more, so it rounds up to 39 000."
