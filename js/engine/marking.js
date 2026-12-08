@@ -8,6 +8,9 @@ export function parseNumber(input) {
   s = s.replace(/−/g, '-').replace(/^[£$€₹]\s*/, '').replace(/^(-?)[£$€₹]/, '$1');
   s = s.replace(/\s*(cm²|cm³|m²|m³|[a-z%°£$€₹²³]+)\.?$/i, '').trim(); // allow a trailing unit
   if (s === '') return NaN;
+  // Thousands written with spaces, the way the site prints them: "40 060", "1 250 000.5".
+  // Only exact groups of three count, so "4 0060" or "1 1/2" are not touched.
+  if (/^-?\d{1,3}( \d{3})+(\.\d+)?$/.test(s)) s = s.replace(/ /g, '');
   // mixed number "1 1/2"
   let m = s.match(/^(-?\d+) (\d+)\/(\d+)$/);
   if (m) {

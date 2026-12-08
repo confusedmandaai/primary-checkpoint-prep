@@ -13,7 +13,7 @@ test('question ids are unique', () => {
 
 test('every question is well formed', () => {
   const skills = new Set(['knowledge', 'application', 'reasoning']);
-  const pools = new Set(['diagnostic', 'practice', 'mock']);
+  const pools = new Set(['diagnostic', 'practice', 'mock', 'mission']);
   for (const q of C.questions) {
     const where = q.id;
     assert.ok(C.topics[q.topic], `${where}: unknown topic`);
@@ -88,6 +88,31 @@ test('marking handles common input formats', () => {
   assert.ok(mark({ type: 'numeric', answer: 30 }, '30cm²').ok);
   assert.ok(mark({ type: 'text', answer: ['(-1, 3)'] }, '( −1 , 3 )').ok);
   assert.ok(mark({ type: 'text', answer: ['2:3'] }, '2 : 3').ok);
+  // Thousands separated by spaces, the way the site prints large numbers.
+  assert.ok(mark({ type: 'numeric', answer: 40060 }, '40 060').ok);
+  assert.ok(mark({ type: 'numeric', answer: 1250000 }, '1 250 000').ok);
+  assert.ok(mark({ type: 'numeric', answer: -12500 }, '−12 500 °C').ok);
+  assert.ok(mark({ type: 'numeric', answer: 2500 }, '2 500 g').ok);
+  assert.ok(mark({ type: 'numeric', answer: 1.5 }, '1 1/2').ok, 'mixed numbers still work');
+  assert.ok(!mark({ type: 'numeric', answer: 40060 }, '4 0060').ok, 'only groups of three count');
+  assert.ok(!mark({ type: 'numeric', answer: 40060 }, '400 60').ok);
+  assert.ok(!mark({ type: 'numeric', answer: 12 }, '1 2').ok);
   assert.ok(!mark(num, '').ok);
   assert.ok(!mark(num, 'forty five').ok);
+});
+
+test('every large numeric answer is accepted with spaces between the thousands', () => {
+  const spaced = (n) => {
+    const [int, dec] = String(Math.abs(n)).split('.');
+    return (n < 0 ? '-' : '') + int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (dec ? '.' + dec : '');
+  };
+  let checked = 0;
+  for (const q of C.questions.filter((x) => x.type === 'numeric')) {
+    for (const a of (Array.isArray(q.answer) ? q.answer : [q.answer])) {
+      if (Math.abs(a) < 1000) continue;
+      assert.ok(mark(q, spaced(a)).ok, `${q.id}: "${spaced(a)}" should be accepted`);
+      checked++;
+    }
+  }
+  assert.ok(checked >= 4, `checked ${checked} answers`);
 });
